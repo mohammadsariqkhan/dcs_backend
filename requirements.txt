@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+resend
+python-dotenv
+pydantic[email]
+slowapi
