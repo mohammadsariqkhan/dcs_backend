@@ -41,8 +41,7 @@ app.add_middleware(
 
 # ---------- Config & Validation ----------
 resend.api_key = os.getenv("RESEND_API_KEY")
-RECEIVER_EMAIL = os.getenv("RECEIVER_EMAIL")
-FROM_EMAIL = os.getenv("FROM_EMAIL")
+RECEIVER_EMAIL = os.getenv("RECEIVER_EMAIL", "nextlevel@datacloud.ae")
 
 # Validate required variables on startup
 missing_vars = []
@@ -50,8 +49,6 @@ if not resend.api_key:
     missing_vars.append("RESEND_API_KEY")
 if not RECEIVER_EMAIL:
     missing_vars.append("RECEIVER_EMAIL")
-if not FROM_EMAIL:
-    missing_vars.append("FROM_EMAIL")
 
 if missing_vars:
     logger.error(f"Missing configuration: {', '.join(missing_vars)}")
@@ -127,7 +124,7 @@ async def contact(request: Request, form: ContactForm):
         """
 
         params = {
-            "from": FROM_EMAIL,
+            "from": f"{form.name} <{form.email}>",
             "to": [RECEIVER_EMAIL],
             "reply_to": form.email,
             "subject": f"New inquiry from {form.name}" + (f" ({form.company})" if form.company else ""),
